@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ALU Controller Simulator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script defer src="/static/script.js"></script>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1>ALU Controller Simulator</h1>
+      <p class="subtitle">Interactive COA demo — Python-driven simulation with Verilog source included</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <label>Input A (0–255)</label>
+        <input id="inA" type="number" min="0" max="255" value="10" />
+      </div>
+
+      <div class="row">
+        <label>Input B (0–255)</label>
+        <input id="inB" type="number" min="0" max="255" value="7" />
+      </div>
+
+      <div class="row">
+        <label>Operation</label>
+        <select id="op">
+          <option value="0">ADD</option>
+          <option value="1">SUB</option>
+          <option value="2">AND</option>
+          <option value="3">OR</option>
+          <option value="4">XOR</option>
+          <option value="5">SHL</option>
+          <option value="6">SHR</option>
+          <option value="7">SLT</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button id="runBtn" class="primary">Run (Simulate)</button>
+        <div id="verilogBadge" class="badge">Verilog sources included</div>
+      </div>
+    </section>
+
+    <section class="visual">
+      <div class="pane">
+        <h3>Operation</h3>
+        <div id="opName" class="op-name">—</div>
+
+        <h3>Result (decimal)</h3>
+        <div id="resultDec" class="result-cell">—</div>
+
+        <h3>Result (binary)</h3>
+        <div id="resultBin" class="result-cell mono">—</div>
+
+        <div class="flags">
+          <div>Zero: <span id="flagZero">—</span></div>
+          <div>Carry: <span id="flagCarry">—</span></div>
+          <div>Overflow: <span id="flagOv">—</span></div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <h3>Inputs (binary)</h3>
+        <div>A: <span id="A_bin" class="mono">—</span></div>
+        <div>B: <span id="B_bin" class="mono">—</span></div>
+
+        <h3>Verilog (read-only)</h3>
+        <div class="verilog-box">
+          <pre id="verilogArea">// Verilog files will appear here</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>Frontend hosted independently; ALU simulated in Python for portability. Verilog source included for COA credibility.</small>
+    </footer>
+  </main>
+</body>
+</html>
